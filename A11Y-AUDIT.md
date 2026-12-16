@@ -18,10 +18,10 @@ Checked 2026-12-16 against WCAG 2.2 Level A and AA.
 
 | # | Midterm finding | WCAG | Now | Evidence |
 | --- | --- | --- | --- | --- |
-| K1 | Submenus open on mouse hover only | 2.1.1 | **Pass** | Menu buttons open with Enter/Space/↓, ↑↓ move, Esc closes and returns focus (scripted test). |
+| K1 | Submenus open on mouse hover only | 2.1.1 | **Pass** | Menu buttons open with Enter/Space/↓, ↑↓ move, Home/End jump, Tab/Shift+Tab move between groups as the key guide says, Esc closes and returns focus (scripted test). |
 | K2 | Data and More were `<div>`s, not focusable | 2.1.1 · 4.1.2 | **Pass** | 10 of 10 top-menu items focusable. 6 submenu buttons expose `aria-expanded`. |
 | K3 | Focus outline removed, focus invisible | 2.4.7 · 1.4.11 | **Pass** | 0 Tab stops without a ring across 8 desktop states. Ring #0A5FB4 is 6.35:1 on white. |
-| 7 | No skip link, first market data at Tab 59 | 2.4.1 | **Pass** | Tab 1 is "Skip to market data" → `#main`. Without it, main content starts at Tab 17. |
+| 7 | No skip link, first market data at Tab 59 | 2.4.1 | **Pass** | Tab 1 is "Skip to market data" and moves focus to `<main>` on all four screens (fixed: it used to send Explorer, Lens and Stocks back to Dashboard). Without it, main content starts at Tab 17. |
 | V1 | VoiceOver read 0 heatmap tiles (one unlabeled `<canvas>`) | 1.1.1 · 1.3.1 | **Pass** | Summary line first. 11 tiles are buttons whose name includes their visible text. List view shows the same data as a table. |
 | 8 | "Heatmap" title was a `<div>` | 1.3.1 · 2.4.6 | **Pass** | Real `<h2>`. axe heading rules pass. |
 | 8 | Dropdowns read as "Market ca, list box pop up" | 3.3.2 · 4.1.2 | **Pass** | Native `<select>` with visible `<label>`s (Size by, Color by, Group, Exchange coverage, Currency). |
@@ -40,10 +40,10 @@ Checked 2026-12-16 against WCAG 2.2 Level A and AA.
 | Criterion | Result |
 | --- | --- |
 | 1.4.4 Resize text (200%) | Pass. rem-based type, no sideways scroll at 1280 px. |
-| 1.4.10 Reflow (320 px) | Pass in all 8 states after a fix (see below). |
+| 1.4.10 Reflow (320 px) | Pass in all 8 states after two fixes (see below). |
 | 1.4.12 Text spacing | Pass. 0 clipped elements. |
 | 2.5.3 Label in name | Pass after a fix (see below). |
-| 2.5.8 Target size (minimum) | Pass (axe `target-size`). Phone controls are 44 px or more. |
+| 2.5.8 Target size (minimum) | Pass (axe `target-size`). Phone controls are 44 px or more after a fix (sort buttons, stars, view switches, selects and date buttons were 32–40 px). |
 | 4.1.3 Status messages | Live region announces date changes, sorting and view changes. |
 | 2.3.3 / motion | `prefers-reduced-motion` turns animations off. |
 
@@ -53,6 +53,13 @@ Checked 2026-12-16 against WCAG 2.2 Level A and AA.
 2. **1.4.10 Reflow (AA):** at 320 px, hidden screen-reader text inside tables escaped the table's scroll container and widened the page. The table container is now the positioning context.
 3. **Best practice:** the class-project banner and the test-page controls are now inside landmarks.
 4. **2.4.7:** the date slider now shows the focus ring around the whole control, not only on the thumb.
+5. **2.4.1 Bypass Blocks (A):** the skip link changed the URL to `#main`, which the router read as "go to Dashboard". It now moves focus to `<main>` on the current screen.
+6. **Keyboard menu:** Tab and Shift+Tab move between submenu groups, matching the on-screen key guide. Tab after the last group closes the menu and moves to the next top-level item.
+7. **Heatmap arrows:** ↑ ↓ now go to the tile above or below in the actual layout (they used to jump sideways in the bottom row). Opening a tile announces its details.
+8. **Phone tables:** the Explorer table uses three columns (Date · Price · OI) and fits 390 px; tapping a date selects it. The asset table no longer hides Volume; it scrolls inside its card with the asset column pinned.
+9. **2.5.8 / 2.4.11 on phone:** controls are 44 px or more; `scroll-padding` keeps focused controls clear of the sticky top bar and the fixed bottom nav.
+10. **1.4.11:** `--border-control` is now #7A818B (3.93:1 on white, 3.60:1 on #F3F5F8). The old #8A929C was 2.88:1 on the page background.
+11. **1.4.10 at 320 px:** the two metric cards on the phone Dashboard were 5 px too wide. They now shrink to fit, and the funding-rate card is shown full width instead of being hidden, so the phone keeps every metric.
 
 ## Still open
 

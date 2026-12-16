@@ -101,7 +101,16 @@
   }
   const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
 
-  window.addEventListener("hashchange", () => { parseHash(); render(true); });
+  window.addEventListener("hashchange", () => { if (!location.hash.startsWith("#/")) return; parseHash(); render(true); });
+  // Skip link: move focus to <main> without touching the hash router.
+  document.addEventListener("click", (e) => {
+    const skip = e.target.closest(".skip-link");
+    if (!skip) return;
+    e.preventDefault();
+    const main = $("#main");
+    main.focus();
+    main.scrollIntoView({ block: "start" });
+  }, true);
 
   /* ── Render shell ───────────────────────────── */
   function render(routeChanged) {
@@ -156,7 +165,7 @@
           <ul aria-labelledby="sm-${m.id}-${gi}">
             ${g.items.map((it) => {
               const href = D.builtRoutes[it];
-              return `<li><a class="submenu__link" href="${href || "#"}" ${href ? "" : 'data-unbuilt="' + esc(it) + '"'}>${esc(it)}${href ? "" : '<span class="tag">Not in prototype</span>'}</a></li>`;
+              return `<li><a class="submenu__link" href="${href || "#"}" ${href ? "" : 'data-unbuilt="' + esc(it) + '"'}>${esc(it)}${href ? "" : '<span class="sr-only">, </span><span class="tag">Not in prototype</span>'}</a></li>`;
             }).join("")}
           </ul>
         </div>`).join("");
@@ -186,6 +195,24 @@
         else if (e.key === "Home") { e.preventDefault(); links[0].focus(); }
         else if (e.key === "End") { e.preventDefault(); links[links.length - 1].focus(); }
         else if (e.key === "Escape") { e.preventDefault(); toggleMenu(btn, false); btn.focus(); }
+        else if (e.key === "Tab") {
+          // Tab = next group, Shift+Tab = previous group. Past the last group, Tab leaves the menu as usual.
+          const groups = $$(".submenu__groups > div", panel);
+          const g = groups.findIndex((d) => d.contains(document.activeElement));
+          const next = g + (e.shiftKey ? -1 : 1);
+          if (g >= 0 && next >= 0 && next < groups.length) {
+            e.preventDefault();
+            $(".submenu__link", groups[next]).focus();
+          } else if (e.shiftKey && g === 0) {
+            e.preventDefault(); btn.focus();
+          } else if (!e.shiftKey && g === groups.length - 1) {
+            // Leave the menu: close it and go to the next top-level item.
+            e.preventDefault();
+            toggleMenu(btn, false);
+            const nextItem = item.nextElementSibling && $(".navbtn", item.nextElementSibling);
+            (nextItem || $(".topbar__login") || btn).focus();
+          }
+        }
       });
       item.addEventListener("focusout", (e) => { if (!item.contains(e.relatedTarget)) toggleMenu(btn, false); });
       // Mouse hover still works, but is no longer the only way in.
@@ -423,9 +450,12 @@
     if (state.view === "table") {
       return `<div class="table-wrap"><table>
         <caption class="caption" style="padding:var(--s3) var(--s4)">All ${n} sample observations · Four-hour intervals · UTC${state.exchange !== "all" ? " · " + esc(D.exchanges.find((e) => e.id === state.exchange).name) : ""}</caption>
-        <thead><tr><th scope="col">Date &amp; time (UTC)</th><th scope="col" class="n">BTC price (USD)</th><th scope="col" class="n">Open interest (${oiUnit()})</th><th scope="col">Explore</th></tr></thead>
+        <thead><tr><th scope="col">Date &amp; time (UTC)</th><th scope="col" class="n">BTC price (USD)</th><th scope="col" class="n">Open interest (${oiUnit()})</th>${isPhone() ? "" : '<th scope="col">Explore</th>'}</tr></thead>
         <tbody>${OBS.map((o, i) => {
           const on = i === state.idx;
+          if (isPhone()) {
+            return `<tr class="${on ? "is-selected" : ""}"><th scope="row"><button class="rowbtn" type="button" data-action="pick" data-i="${i}" data-key="sel-${i}" aria-pressed="${on}">${whenDot(o)}${on ? '<span class="rowbtn__tag"><span class="sr-only">, </span>Selected</span>' : ""}</button></th><td class="n">${usd(o.price)}</td><td class="n">${oiFmt(st.vals[i])}</td></tr>`;
+          }
           return `<tr class="${on ? "is-selected" : ""}"><th scope="row">${whenDot(o)}</th><td class="n">${usd(o.price)}</td><td class="n">${oiFmt(st.vals[i])}</td>
             <td><button class="selbtn" type="button" data-action="pick" data-i="${i}" data-key="sel-${i}" aria-pressed="${on}" aria-label="${on ? "Selected" : "Select date"}: ${whenDot(o)}">${on ? "Selected" : "Select date"}</button></td></tr>`;
         }).join("")}</tbody></table></div>`;
@@ -846,6 +876,10 @@
         const i = Number(t.dataset.i);
         state.heatFocus = i; state.stockSel = state.stockSel === i ? null : i;
         render();
+        if (state.stockSel != null) {
+          const s = D.stocks[i];
+          announce(`${s.sym} details: price $${s.price.toFixed(2)}, ${s.chg > 0 ? "up" : "down"} ${Math.abs(s.chg).toFixed(2)} percent, market cap $${s.cap.toFixed(2)} trillion.`);
+        } else announce("Details closed");
         break;
       }
     }
@@ -902,11 +936,9 @@
     if (t.dataset && t.dataset.action === "heat") {
       const n = D.stocks.length;
       let i = Number(t.dataset.i);
-      const cols = isPhone() ? 2 : 4;
       if (e.key === "ArrowRight") i = Math.min(n - 1, i + 1);
       else if (e.key === "ArrowLeft") i = Math.max(0, i - 1);
-      else if (e.key === "ArrowDown") i = Math.min(n - 1, i + cols);
-      else if (e.key === "ArrowUp") i = Math.max(0, i - cols);
+      else if (e.key === "ArrowDown" || e.key === "ArrowUp") i = heatNeighbor(i, e.key === "ArrowDown" ? 1 : -1);
       else if (e.key === "Home") i = 0; else if (e.key === "End") i = n - 1; else return;
       e.preventDefault();
       $$(".heat__tile").forEach((b) => b.setAttribute("tabindex", "-1"));
@@ -914,6 +946,22 @@
       const nb = $(`[data-key="heat-${i}"]`); nb.setAttribute("tabindex", "0"); nb.focus();
     }
   });
+
+  /* Nearest tile in the row above or below, measured from the layout (tiles differ in size). */
+  function heatNeighbor(i, dir) {
+    const tiles = $$(".heat__tile");
+    const r = tiles[i].getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    let best = i, bestRow = Infinity, bestDx = Infinity;
+    tiles.forEach((t, j) => {
+      const q = t.getBoundingClientRect();
+      const rowGap = dir > 0 ? q.top - r.bottom : r.top - q.bottom;
+      if (rowGap < -1) return; // same row or wrong direction
+      const dx = Math.abs(q.left + q.width / 2 - cx);
+      if (rowGap < bestRow - 1 || (Math.abs(rowGap - bestRow) <= 1 && dx < bestDx)) { best = j; bestRow = rowGap; bestDx = dx; }
+    });
+    return best;
+  }
 
   /* Harness → app commands */
   window.addEventListener("message", (e) => {
