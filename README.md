@@ -43,6 +43,10 @@ Deep links into the app: `app.html#/explorer?view=table&i=2`, `#/explorer?pct=1`
 Phone (≤ 760 px) switches to the app layout: Menu sheet, bottom nav (Dashboard · Explore · Lens),
 Decoder and Coverage as full-screen sheets, single-column cards.
 
+## Accessibility check
+
+All midterm audit findings in scope now pass. axe-core reports 0 WCAG 2.2 A/AA violations across 19 states, 0 text nodes fall below AA contrast, and every screen reflows at 320 px. Full results and limits: [A11Y-AUDIT.md](A11Y-AUDIT.md).
+
 ## Design system
 
 `css/tokens.css` mirrors the Figma style guide (node 137:3252): text #171A1C / #4A5058, accent #0B6BCB,

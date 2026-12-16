@@ -259,7 +259,7 @@
     const decoder = state.decoderOpen ? `
       <aside class="card decoder only-desktop" id="decoder" tabindex="-1" aria-labelledby="decoder-label">
         <div class="decoder__head"><p class="decoder__name" id="decoder-label">Metric Decoder</p>
-          <button class="iconbtn" type="button" data-action="close-decoder" data-key="close-decoder" aria-label="Close Metric Decoder">×</button></div>
+          <button class="iconbtn" type="button" data-action="close-decoder" data-key="close-decoder" aria-label="Close Metric Decoder"><span aria-hidden="true">×</span></button></div>
         <div class="decoder-anim" data-anim="${state.decoder}">${decoderBody(state.decoder, "h2", "dec")}
           <a class="btn btn--primary btn--block" href="#/explorer" data-key="dec-explore">Explore BTC open interest</a>
           <p class="caption">${esc(D.decoder[state.decoder].note)}</p></div>
@@ -312,7 +312,7 @@
                 <tbody>${assets.map((a, i) => {
                   const fav = state.stars.has(a.sym);
                   return `<tr>
-                    <td><button class="star" type="button" data-action="star" data-sym="${a.sym}" data-key="star-${a.sym}" aria-pressed="${fav}" aria-label="Watchlist: ${a.sym}">${fav ? "★" : "☆"}</button></td>
+                    <td><button class="star" type="button" data-action="star" data-sym="${a.sym}" data-key="star-${a.sym}" aria-pressed="${fav}" aria-label="Watchlist: ${a.sym}"><span aria-hidden="true">${fav ? "★" : "☆"}</span></button></td>
                     <td>${i + 1}</td>
                     <th scope="row"><span class="asset"><span class="asset__badge" aria-hidden="true">${a.sym[0]}</span><span>${a.sym}<span class="asset__name">${a.name}</span></span></span></th>
                     <td class="n">${a.price}</td><td class="n">${change(a.chg)}</td><td class="n hide-sm">${a.vol}</td><td class="n">${a.oi}</td>
@@ -470,7 +470,7 @@
     return `
       <div class="field field--wide"><label for="${prefix}ex">Exchange coverage</label>
         <select class="select" id="${prefix}ex" data-action="exchange" data-key="${prefix}ex">${D.exchanges.map((e) => `<option value="${e.id}" ${e.id === state.exchange ? "selected" : ""}>${esc(e.name)}</option>`).join("")}</select></div>
-      <div class="field"><span class="label" id="${prefix}tr">Time range</span><p class="readout" aria-labelledby="${prefix}tr">24 hours</p></div>
+      <div class="field" role="group" aria-labelledby="${prefix}tr"><span class="label" id="${prefix}tr">Time range</span><p class="readout">24 hours</p></div>
       <div class="field"><label for="${prefix}cur">Currency</label>
         <select class="select" id="${prefix}cur" data-action="currency" data-key="${prefix}cur">
           <option value="USD" ${state.currency === "USD" ? "selected" : ""}>USD</option>
@@ -661,8 +661,8 @@
     if (!isList) {
       body = `<div class="heat" role="group" aria-label="Stock heatmap, ${S.length} stocks. Arrow keys move between tiles. Use List view for a table." data-heat>
         ${S.map((s, i) => `<button type="button" class="heat__tile ${tileCls(i)} ${s.chg > 0 ? "tile--up" : "tile--down"}" data-action="heat" data-i="${i}" data-key="heat-${i}" tabindex="${i === state.heatFocus ? 0 : -1}"
-            aria-label="${s.sym}, ${esc(s.name)}, ${s.chg > 0 ? "up" : "down"} ${Math.abs(s.chg).toFixed(2)} percent, market cap ${capSpoken(s.cap)}" ${state.stockSel === i ? 'aria-pressed="true"' : 'aria-pressed="false"'}>
-            <span class="heat__sym">${s.sym}</span><span class="heat__chg ${s.chg > 0 ? "up" : "down"}" aria-hidden="true">${s.chg > 0 ? "↑" : "↓"} ${pctStr(s.chg)}</span>${i < 7 ? `<span class="heat__meta" aria-hidden="true">${esc(s.name)} · ${capStr(s.cap)}</span>` : ""}
+            ${state.stockSel === i ? 'aria-pressed="true"' : 'aria-pressed="false"'}>
+            <span class="heat__sym">${s.sym}<span class="sr-only">,</span></span><span class="heat__chg ${s.chg > 0 ? "up" : "down"}"><span aria-hidden="true">${s.chg > 0 ? "↑" : "↓"}</span><span class="sr-only">${s.chg > 0 ? "up" : "down"}</span> ${pctStr(s.chg)}<span class="sr-only">,</span></span>${i < 7 ? `<span class="heat__meta">${esc(s.name)} · ${capStr(s.cap)}<span class="sr-only"> market cap</span></span>` : `<span class="sr-only">${esc(s.name)} · ${capStr(s.cap)} market cap</span>`}
           </button>`).join("")}
       </div>
       <div class="heat-legend"><p class="caption">↑ up · ↓ down · tile size = market cap · tile area is illustrative</p>

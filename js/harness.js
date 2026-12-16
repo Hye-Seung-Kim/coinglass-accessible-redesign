@@ -80,7 +80,7 @@
         { barrier: "Gain and loss used color only.", before: "Direction is only red or green text.", ev: ["manual", "Manually verified"], after: "Every change has ↑ or ↓ and a sign; screen readers hear “up” or “down”.", wcag: ["1.4.1"], tryHash: "#/stocks?view=list", tryLabel: "Compare the Change column" }
       ],
       tasks: [
-        { action: "Tab into the heatmap. Move with ← → ↑ ↓.", hear: "“NVDA, NVIDIA, up 2.69 percent, market cap $4.50 trillion, toggle button.”" },
+        { action: "Tab into the heatmap. Move with ← → ↑ ↓.", hear: "“NVDA, up +2.69%, NVIDIA · $4.50T market cap, toggle button.” The visible text is part of the spoken name." },
         { action: "Activate “List”. Move through a row with VoiceOver table commands.", hear: "“Price (USD), $342.58.” “Change (1 day), down 0.53 percent.”" },
         { action: "Sort by Change (1 day).", hear: "“Sorted by Change (1 day), descending.”" }
       ]
