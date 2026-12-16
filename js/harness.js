@@ -23,7 +23,7 @@
       tasks: [
         { action: "Press Tab once. Activate “Skip to market data”.", hear: "“Skip to market data, link.” Focus moves to the page content." },
         { action: "Tab to Market. Press ↓, move with ↑ ↓, then press Esc.", hear: "“Market, collapsed, menu button.” → “Cryptocurrency, link.” Esc returns to “Market, collapsed.”" },
-        { action: "Tab to “Explain” on BTC open interest. Press Enter.", hear: "“Metric Decoder, region.” Then: “Open interest, heading level 2. What is it? The USD value of futures contracts that are still open…”" },
+        { action: "Tab to “Explain” on BTC open interest. Press Enter.", hear: "“Metric Decoder, complementary.” Then: “Open interest, heading level 2. What is it? The USD value of futures contracts that are still open…”" },
         { action: "Activate “Explore BTC open interest”.", hear: "“BTC open interest page.” Focus lands on the “Bitcoin · BTC” heading." }
       ]
     },

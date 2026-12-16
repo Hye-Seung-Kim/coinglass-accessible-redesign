@@ -56,7 +56,7 @@ Checked 2026-12-16 against WCAG 2.2 Level A and AA.
 
 ## Still open
 
-- **Real screen-reader test.** The "screen reader should hear" lines are intended output. VoiceOver (macOS and iOS) still needs to be run by a person.
+- **Real screen-reader test.** The "screen reader should hear" lines are intended output. The browser accessibility tree was checked with real key presses (names, roles, states and live messages match). VoiceOver on macOS and iOS still needs a person to run it: see [VOICEOVER-TEST.md](VOICEOVER-TEST.md). Watch item 8: whether VoiceOver reads the slider's full date text.
 - **Automated tools find only part of WCAG.** axe reports no violations, but that doesn't prove conformance.
 - **Review item:** axe can't decide whether the ☆ watchlist icon counts as visible text. The button is named "Watchlist: BTC" and the glyph is hidden from assistive tech.
 - **Out of scope (same as the deck):** Supercharts drawing tools, the rest of the site's icon-only buttons and headings.
