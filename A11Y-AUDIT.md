@@ -60,6 +60,7 @@ Checked 2026-12-16 against WCAG 2.2 Level A and AA.
 9. **2.5.8 / 2.4.11 on phone:** controls are 44 px or more; `scroll-padding` keeps focused controls clear of the sticky top bar and the fixed bottom nav.
 10. **1.4.11:** `--border-control` is now #7A818B (3.93:1 on white, 3.60:1 on #F3F5F8). The old #8A929C was 2.88:1 on the page background.
 11. **1.4.10 at 320 px:** the two metric cards on the phone Dashboard were 5 px too wide. They now shrink to fit, and the funding-rate card is shown full width instead of being hidden, so the phone keeps every metric.
+12. **Chart text:** axis labels shrank with the SVG (as small as 8.9 px at 800 px wide). They now render at 12.5 px at every width. The chart name now states the finding: "Chart of BTC price and USD open interest, Dec 10–11, 2026, 7 observations every 4 hours. Price fell from $79,800 to $77,800 while open interest rose from $52.00B to $54.00B."
 
 ## Still open
 

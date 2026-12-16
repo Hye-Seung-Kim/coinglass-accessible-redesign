@@ -271,8 +271,8 @@ tr.is-selected > :first-child { box-shadow: inset 3px 0 0 var(--accent); }
 
 .chart { position: relative; margin-top: var(--s5); }
 .chart svg { width: 100%; height: auto; overflow: visible; }
-.chart text { font-family: var(--font); fill: var(--text-secondary); font-size: 12px; }
-.chart .ttl { fill: var(--text-primary); font-size: 13px; font-weight: 600; }
+.chart text { font-family: var(--font); fill: var(--text-secondary); font-size: var(--chart-fs, 13px); } /* --chart-fs set in app.js so labels render at 12 px or more */
+.chart .ttl { fill: var(--text-primary); font-weight: 600; }
 .chart .grid { stroke: var(--border); stroke-width: 1; }
 .chart .price { fill: none; stroke: var(--accent); stroke-width: 2.25; }
 .chart .oi-line { fill: none; stroke: var(--up); stroke-width: 2.25; stroke-dasharray: 6 5; }
@@ -438,8 +438,7 @@ tr.is-selected > :first-child { box-shadow: inset 3px 0 0 var(--accent); }
   .heat__tile.is-xs .heat__sym { font-size: 0.875rem; }
   .heat__tile.is-xs .heat__chg { font-size: 0.6875rem; white-space: nowrap; }
   .heat__sym { font-size: 1.125rem; }
-  .chart text { font-size: 13px; }
-  .chart .ttl { font-size: 13px; }
+
   .heat__chg { font-size: 1rem; }
   th, td { padding: var(--s3); }
   .hide-sm { display: none; }

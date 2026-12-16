@@ -431,14 +431,15 @@
     if (!phone) svg += `<text x="${W - R}" y="${axisY + 18}" text-anchor="end">UTC</text>`;
     const desc = state.pct
       ? `Both series start at 0%. BTC price ends at ${pctStr(st.pricePct)}. Open interest ends at ${pctStr(st.oiPct)}. Selected: ${when(OBS[sel])}.`
-      : `BTC price moves from ${usd(OBS[0].price)} to ${usd(OBS[n - 1].price)}. Open interest moves from ${oiFmt(st.vals[0])} to ${oiFmt(st.vals[n - 1])}. Selected: ${when(OBS[sel])}.`;
+      : `Price ${OBS[n - 1].price < OBS[0].price ? "fell" : "rose"} from ${usd(OBS[0].price)} to ${usd(OBS[n - 1].price)} while open interest ${st.vals[n - 1] >= st.vals[0] ? "rose" : "fell"} from ${oiFmt(st.vals[0])} to ${oiFmt(st.vals[n - 1])}. Selected: ${when(OBS[sel])}.`;
+    const chartTitle = `Chart of BTC price and ${state.currency === "USD" ? "USD" : "BTC-denominated"} open interest${state.pct ? ", percent change" : ""}, Dec 10–11, 2026, ${n} observations every 4 hours`;
     const hits = OBS.map((o, i) => {
       const left = ((x(i) - (x(1) - x(0)) / 2) / W) * 100;
       const width = ((x(1) - x(0)) / W) * 100;
       return `<button class="chart__hit" type="button" tabindex="-1" aria-hidden="true" data-action="pick" data-i="${i}" style="position:absolute;top:0;bottom:12%;left:${left}%;width:${width}%"></button>`;
     }).join("");
     return `<figure class="chart">
-      <svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="chart-t chart-d"><title id="chart-t">${state.pct ? "BTC price and open interest, percent change" : "BTC price and open interest"}</title><desc id="chart-d">${esc(desc)} Exact values are in the Table view.</desc>${svg}</svg>
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="chart-t chart-d"><title id="chart-t">${esc(chartTitle)}</title><desc id="chart-d">${esc(desc)} Exact values are in the Table view.</desc>${svg}</svg>
       <div aria-hidden="true">${hits}</div>
     </figure>`;
   }
@@ -962,6 +963,18 @@
     });
     return best;
   }
+
+  /* Chart labels: keep rendered text at 12 px or more however far the SVG scales down. */
+  function fitChartText() {
+    $$(".chart svg").forEach((svg) => {
+      const w = svg.getBoundingClientRect().width;
+      if (!w) return;
+      const k = w / svg.viewBox.baseVal.width;
+      svg.style.setProperty("--chart-fs", (12.5 / k).toFixed(2) + "px");
+    });
+  }
+  new MutationObserver(fitChartText).observe($("#main"), { childList: true, subtree: true });
+  window.addEventListener("resize", fitChartText);
 
   /* Harness → app commands */
   window.addEventListener("message", (e) => {
