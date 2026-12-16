@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!--
+  CLASS PROJECT — NOT AFFILIATED WITH COINGLASS
+  Student redesign concept by Seren Kim for "Designing for Digital Accessibility",
+  SVA MFA Interaction Design, Fall 2026. Made for a class presentation and critique.
+  Not affiliated with, endorsed by, or connected to CoinGlass. All market values are
+  illustrative sample data, not live or real market data. "Before" images are audit
+  screenshots of the public site, shown for accessibility critique only.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Class project: student accessibility redesign concept. Not affiliated with CoinGlass. Sample data only.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>Class project · CoinGlass accessible redesign concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to market data</a>
+<p class="class-banner"><strong>Class project.</strong> Student accessibility redesign concept for SVA “Designing for Digital Accessibility,” Fall 2026. Not affiliated with CoinGlass. Sample data only.</p>
+
+<div class="ticker" role="region" aria-label="Sample ticker">
+  <div class="wrap ticker__row">
+    <p><span class="muted">BTC</span> $77,800 <span class="down"><span aria-hidden="true">↓</span><span class="sr-only">down</span> −2.51%</span></p>
+    <p><span class="muted">BTC open interest</span> $54.00B <span class="up"><span aria-hidden="true">↑</span><span class="sr-only">up</span> +3.85%</span></p>
+    <p class="ticker__sample">Sample data · Dec 10–11, 2026 · UTC</p>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="wrap topbar__row">
+    <a class="logo" href="#/dashboard" aria-label="CoinGlass home">coinglass</a>
+    <nav class="mainnav" aria-label="Main">
+      <ul class="mainnav__list" id="mainnav"></ul>
+    </nav>
+    <button class="btn btn--primary topbar__login" type="button" data-action="login">Login</button>
+    <button class="btn btn--secondary topbar__menu" type="button" data-action="open-mobile-nav" aria-haspopup="dialog">Menu</button>
+  </div>
+</header>
+
+<nav class="steps" aria-label="Analysis steps" id="steps">
+  <ol class="wrap steps__list">
+    <li><a href="#/dashboard" data-step="1">Step 1 · Understand the metric</a></li>
+    <li aria-hidden="true" class="steps__arrow">→</li>
+    <li><a href="#/explorer" data-step="2">Step 2 · Explore the data</a></li>
+    <li aria-hidden="true" class="steps__arrow">→</li>
+    <li><a href="#/lens" data-step="3">Step 3 · Build an interpretation</a></li>
+  </ol>
+</nav>
+
+<main id="main" tabindex="-1" class="wrap"></main>
+
+<footer class="wrap site-footer">
+  <p>Class project · Student redesign concept by Seren Kim, SVA MFA Interaction Design · Not affiliated with or endorsed by CoinGlass · All values are illustrative · Not current market data</p>
+</footer>
+
+<nav class="bottomnav" aria-label="Sections">
+  <a href="#/dashboard" data-tab="dashboard">Dashboard</a>
+  <a href="#/explorer" data-tab="explorer">Explore</a>
+  <a href="#/lens" data-tab="lens">Lens</a>
+</nav>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet__inner" id="sheet-body"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

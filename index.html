@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<!--
+  CLASS PROJECT — NOT AFFILIATED WITH COINGLASS
+  Student redesign concept by Seren Kim for "Designing for Digital Accessibility",
+  SVA MFA Interaction Design, Fall 2026. Made for a class presentation and critique.
+  Not affiliated with, endorsed by, or connected to CoinGlass. All market values are
+  illustrative sample data, not live or real market data. "Before" images are audit
+  screenshots of the public site, shown for accessibility critique only.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Class project: student accessibility redesign concept. Not affiliated with CoinGlass. Sample data only.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class project · CoinGlass accessible redesign · Before / After</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/harness.css">
+</head>
+<body>
+<a class="skip-link" href="#stage">Skip to the comparison</a>
+
+<header class="h-top">
+  <div class="h-wrap h-top__row">
+    <div>
+      <h1>CoinGlass accessible redesign · Before / After</h1>
+      <p>Class project for SVA “Designing for Digital Accessibility,” Fall 2026 · Student redesign concept by Seren Kim · Not affiliated with CoinGlass.</p>
+      <p>Before: audit captures of the current site. After: the working redesign with sample data.</p>
+    </div>
+    <a class="h-link" href="app.html" target="_blank" rel="noopener">Open the prototype on its own<span class="sr-only"> (opens in a new tab)</span> ↗</a>
+  </div>
+</header>
+
+<div class="h-controls">
+  <div class="h-wrap h-controls__row">
+    <div class="h-group" role="group" aria-labelledby="g-screen">
+      <span class="h-group__label" id="g-screen">Screen</span>
+      <div class="seg" id="ctl-screen">
+        <button type="button" data-screen="dashboard" aria-pressed="true">1 · Dashboard</button>
+        <button type="button" data-screen="explorer" aria-pressed="false">2 · BTC open interest</button>
+        <button type="button" data-screen="lens" aria-pressed="false">3 · Interpretation Lens</button>
+        <button type="button" data-screen="stocks" aria-pressed="false">Stocks heatmap</button>
+      </div>
+    </div>
+    <div class="h-group" role="group" aria-labelledby="g-mode">
+      <span class="h-group__label" id="g-mode">Show</span>
+      <div class="seg" id="ctl-mode">
+        <button type="button" data-mode="compare" aria-pressed="true">Side by side</button>
+        <button type="button" data-mode="before" aria-pressed="false">Before only</button>
+        <button type="button" data-mode="after" aria-pressed="false">After only</button>
+      </div>
+    </div>
+    <div class="h-group h-group--device" role="group" aria-labelledby="g-device">
+      <span class="h-group__label" id="g-device">Device</span>
+      <div class="seg" id="ctl-device">
+        <button type="button" data-device="desktop" aria-pressed="true">Web · 1440</button>
+        <button type="button" data-device="phone" aria-pressed="false">App · 390</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="h-wrap">
+  <div class="h-stage" id="stage" tabindex="-1" data-mode="compare" data-device="desktop">
+    <section class="h-panel h-before" aria-labelledby="before-title" data-device="desktop">
+      <div class="h-panel__head">
+        <h2 id="before-title"><span class="tag tag--before">Before</span> <span id="before-name">Current site</span></h2>
+        <p class="h-panel__meta" id="before-meta"></p>
+      </div>
+      <div class="h-panel__body" id="before-body"></div>
+    </section>
+    <section class="h-panel h-after" aria-labelledby="after-title" data-device="desktop">
+      <div class="h-panel__head">
+        <h2 id="after-title"><span class="tag tag--after">After</span> Redesign prototype</h2>
+        <p class="h-panel__meta" id="after-meta">Interactive · sample data</p>
+      </div>
+      <div class="h-panel__body">
+        <div class="device" id="device">
+          <div class="viewport" id="viewport">
+            <iframe id="app" src="about:blank" title="After: CoinGlass accessible redesign prototype"></iframe>
+          </div>
+        </div>
+      </div>
+      <p class="h-after__foot"><span id="scale-note"></span><span>Use the keyboard inside the frame: Tab, arrows, Enter, Esc.</span></p>
+    </section>
+  </div>
+
+  <section class="h-section" aria-labelledby="changes-title">
+    <h2 id="changes-title">What changed on this screen</h2>
+    <p>Each row pairs an audit finding with the redesign response. “Try it” moves the prototype to the right spot.</p>
+    <div class="legend" aria-label="Evidence labels">
+      <span class="evidence" data-k="manual">Manually verified (keyboard, VoiceOver or contrast checker)</span>
+      <span class="evidence" data-k="code">Code-inspected</span>
+      <span class="evidence" data-k="wave">WAVE flag</span>
+      <span class="evidence" data-k="hypo">Design hypothesis, not yet tested</span>
+    </div>
+    <table class="changes">
+      <caption class="sr-only">Audit findings and redesign responses for the selected screen</caption>
+      <thead><tr><th scope="col">Barrier</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">WCAG</th><th scope="col">Check</th></tr></thead>
+      <tbody id="changes-body"></tbody>
+    </table>
+  </section>
+
+  <div class="h-bottom">
+    <section class="h-section" aria-labelledby="tasks-title">
+      <h2 id="tasks-title">Test tasks</h2>
+      <p>From the user task flow. Run each one with the keyboard only, then with VoiceOver.</p>
+      <ol class="tasks" id="tasks"></ol>
+      <p class="progress" id="progress" aria-live="polite"></p>
+    </section>
+    <section class="h-section" aria-labelledby="trace-title">
+      <div class="trace__bar">
+        <h2 id="trace-title">Keyboard trace</h2>
+        <button class="btn-quiet" type="button" id="trace-clear">Clear trace</button>
+      </div>
+      <p>Each focus stop inside the prototype, with its role and name, plus every live announcement. It approximates screen-reader output; it doesn’t replace a VoiceOver test.</p>
+      <ol class="trace" id="trace" aria-live="off"><li class="is-empty"><span class="empty-row">Click inside the prototype and press Tab.</span></li></ol>
+    </section>
+  </div>
+
+  <p class="h-foot">Before: audit captures, Nov 2026, and mobile browser emulation, Dec 12, 2026. After: design proposal with illustrative sample data. Screen-reader output shown here is intended behavior, not a verified test result. IBM Plex Sans stands in for CoinGlass’s own typeface.</p>
+</main>
+
+<script src="js/harness.js"></script>
+</body>
+</html>

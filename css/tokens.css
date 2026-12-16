@@ -1,0 +1,48 @@
+/* CoinGlass Accessible — tokens
+   Source: Figma "STYLE GUIDE · CoinGlass Accessible" (node 137:3252).
+   Every text pair passes WCAG 2.2 AA on the surface it is used on. */
+:root {
+  /* Text */
+  --text-primary: #171A1C;     /* 17.49:1 on #FFF */
+  --text-secondary: #4A5058;   /* 8.14:1 on #FFF */
+
+  /* Accent + interaction */
+  --accent: #0B6BCB;           /* 5.28:1 — links, primary fill */
+  --accent-hover: #0A5FB4;     /* 6.35:1 */
+  --accent-pressed: #084C8F;   /* 8.36:1 */
+  --accent-tint: #E7F0FA;
+  --focus: #0A5FB4;            /* 3:1+ on every surface */
+
+  /* Data — never color alone: always paired with ↑ ↓ and +/− */
+  --up: #0B7A5C;               /* 5.31:1 (was #22AB94, 2.87:1) */
+  --down: #C62828;             /* 5.62:1 (was #F23645, 3.89:1) */
+  --up-tint: #E8F5EF;          /* --up on tint 4.74:1 */
+  --down-tint: #FBE9E9;        /* --down on tint 4.80:1 */
+
+  /* Surfaces and lines */
+  --surface: #FFFFFF;
+  --surface-subtle: #F3F5F8;   /* page background, summaries */
+  --surface-canvas: #E9ECF1;   /* segmented-control track */
+  --table-header: #EFF2F5;
+  --border: #D8DCE2;           /* decorative dividers only */
+  --border-control: #8A929C;   /* control boundary, 3:1 on white (1.4.11) */
+
+  /* Type — IBM Plex Sans stands in for CoinGlass's XPK face. rem-based for 200% zoom. */
+  --font: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --fs-title: 2rem;      --lh-title: 2.5rem;     /* h1  Medium 32/40 */
+  --fs-section: 1.25rem; --lh-section: 1.75rem;  /* h2  SemiBold 20/28 */
+  --fs-body: 1rem;       --lh-body: 1.5rem;      /* p / h3 16/24 */
+  --fs-number: 2.875rem; --lh-number: 3.375rem;  /* key metric 46/54 */
+  --fs-compare: 1.75rem; --lh-compare: 2.25rem;  /* value comparison 28/36 */
+  --fs-label: 0.875rem;  --lh-label: 1.25rem;    /* label, button 14/20 */
+  --fs-meta: 0.75rem;    --lh-meta: 1.125rem;    /* caption 12/18 — never for data values */
+
+  /* Spacing — 4 px grid */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px;
+  --r-sm: 8px; --r-md: 12px;
+
+  /* Focus = 2 px white gap + 3 px ring */
+  --ring: 0 0 0 2px #FFFFFF, 0 0 0 5px var(--focus);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
